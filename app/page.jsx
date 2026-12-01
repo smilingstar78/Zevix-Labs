@@ -1,4 +1,4 @@
- "use client";
+"use client";
 
 import { useState } from "react";
 import {
@@ -82,13 +82,10 @@ const projects = [
 
 function BrandMark() {
   return (
-    <span className="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 40 40" fill="none">
-        <path d="M7 29.5 19.8 7l5.1 9-5.1 9-5.1-9" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="m19.8 7 12.9 22.5H7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
-        <circle cx="19.8" cy="25" r="2.2" fill="currentColor"/>
-      </svg>
-    </span>
+    <span
+      className="brand-mark custom-logo-mask"
+      aria-hidden="true"
+    />
   );
 }
 
