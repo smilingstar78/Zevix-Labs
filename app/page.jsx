@@ -1,248 +1,459 @@
+
 "use client";
 
 import { useState } from "react";
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, BrainCircuit, ShoppingBag,
-  Workflow, Code2, Sparkles, Menu, X, Check, Mail, Globe2, Zap,
-  Layers3, MessageSquareText, Boxes, ChartNoAxesCombined, Send,
-  ChevronDown, MoveUpRight
+  ArrowUpRight,
+  Menu,
+  X,
+  Clock,
+  MapPin,
+  Phone,
+  Instagram,
+  Coffee,
+  Wheat,
+  Sandwich,
 } from "lucide-react";
+
+const heroShowcaseColumns = [
+  [
+    {
+      image: "/images/zevix-ai.jpg",
+      title: "AI SYSTEMS",
+      subtitle: "Intelligent solutions",
+    },
+    {
+      image: "/images/zevix-ecommerce.jpg",
+      title: "E-COMMERCE",
+      subtitle: "Digital experiences",
+    },
+    {
+      image: "/images/zevix-dashboard.jpg",
+      title: "DASHBOARDS",
+      subtitle: "Data-driven products",
+    },
+  ],
+  [
+    {
+      image: "/images/zevix-agents.jpg",
+      title: "AGENTIC AI",
+      subtitle: "Autonomous workflows",
+    },
+    {
+      image: "/images/zevix-web.jpg",
+      title: "WEB SOLUTIONS",
+      subtitle: "Built for growth",
+    },
+    {
+      image: "/images/zevix-automation.jpg",
+      title: "AUTOMATION",
+      subtitle: "Smarter workflows",
+    },
+  ],
+  [
+    {
+      image: "/images/zevix-ml.jpg",
+      title: "MACHINE LEARNING",
+      subtitle: "Intelligent insights",
+    },
+    {
+      image: "/images/zevix-brand.jpg",
+      title: "DIGITAL COMMERCE",
+      subtitle: "Ideas into impact",
+    },
+    {
+      image: "/images/zevix-products.jpg",
+      title: "AI PRODUCTS",
+      subtitle: "The future, built",
+    },
+  ],
+];
+
+const features = [
+  {
+    icon: Coffee,
+    title: "AI & Intelligent Systems",
+    description:
+      "AI-powered applications, intelligent agents and tailored solutions.",
+  },
+  {
+    icon: Wheat,
+    title: "E-commerce Solutions",
+    description:
+      "Digital commerce experiences designed to support business growth.",
+  },
+  {
+    icon: Sandwich,
+    title: "Automation",
+    description:
+      "Streamlined workflows that reduce repetitive work and save time.",
+  },
+  {
+    icon: MapPin,
+    title: "Digital Experiences",
+    description:
+      "Thoughtful websites and products built around real user needs.",
+  },
+];
 
 const services = [
   {
     number: "01",
-    icon: BrainCircuit,
-    title: "AI & Intelligent Systems",
-    description: "Turn complex challenges into intelligent experiences. We design and develop practical AI systems that make work smarter.",
-    tags: ["Generative AI", "AI agents", "RAG systems", "Machine learning", "AI assistants"],
-    tone: "violet",
+    category: "AI & INTELLIGENT SYSTEMS",
+    title: "Intelligence that moves work forward.",
+    image:
+      "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=85",
+    description:
+      "AI applications, agentic workflows, RAG systems and intelligent automation.",
   },
   {
     number: "02",
-    icon: ShoppingBag,
-    title: "E-commerce Solutions",
-    description: "Create online shopping experiences that are intuitive, reliable, and ready to grow with your business.",
-    tags: ["Store development", "Shopify & WooCommerce", "Store optimization", "Integrations", "Commerce automation"],
-    tone: "lime",
+    category: "E-COMMERCE SOLUTIONS",
+    title: "Commerce built for what comes next.",
+    image:
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=85",
+    description:
+      "E-commerce experiences, store solutions and digital operations.",
   },
   {
     number: "03",
-    icon: Workflow,
-    title: "Automation & Integrations",
-    description: "Connect your tools, streamline repetitive work, and give your team more time for the work that matters.",
-    tags: ["Business workflows", "API integrations", "Process automation", "AI-powered operations"],
-    tone: "blue",
-  },
-  {
-    number: "04",
-    icon: Code2,
-    title: "Custom Digital Products",
-    description: "From a first concept to a polished product, we build digital experiences around your goals and your users.",
-    tags: ["Web applications", "Dashboards", "Backend systems", "Custom platforms"],
-    tone: "orange",
+    category: "WEB & DIGITAL PRODUCTS",
+    title: "From an idea to a real product.",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=85",
+    description:
+      "Modern websites, dashboards and digital products that solve problems.",
   },
 ];
 
-const steps = [
-  ["01", "Discover", "We listen, ask the right questions, and understand the real problem behind the brief."],
-  ["02", "Define", "We shape a clear scope, map the solution, and agree on what success should look like."],
-  ["03", "Build", "We work in focused iterations, sharing progress and refining the details along the way."],
-  ["04", "Launch & grow", "We test, deliver, and help you move confidently into the next stage."],
-];
 
-const projects = [
-  {
-    category: "AI",
-    label: "AI-powered learning",
-    title: "LearnFlow AI",
-    description: "A learning companion that turns video transcripts into searchable knowledge and contextual answers.",
-    stack: ["RAG", "LangChain", "ChromaDB", "FastAPI"],
-    visual: "learn",
-    mark: "LF",
-  },
-  {
-    category: "AI",
-    label: "Research intelligence",
-    title: "BeyondPaper",
-    description: "An autonomous research workflow designed to discover, evaluate, and organize academic sources.",
-    stack: ["LangGraph", "OpenAlex", "arXiv", "FastAPI"],
-    visual: "research",
-    mark: "BP",
-  },
-  {
-    category: "Automation",
-    label: "Lead management",
-    title: "LeadPilot AI",
-    description: "A smarter enquiry workflow that helps teams prioritize promising leads and prepare thoughtful replies.",
-    stack: ["AI workflows", "Python", "APIs"],
-    visual: "lead",
-    mark: "LP",
-  },
-];
-
-function BrandMark() {
+function ZevixIcon({ size = 38, color = "#C9A45C" }) {
   return (
-    <span
-      className="brand-mark custom-logo-mask"
-      aria-hidden="true"
-    />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 112"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-label="Zevix logo"
+    >
+      {/* Top Swoosh / Upper Hexagon */}
+      <path
+        d="M50 2 L97 29 L97 53 C78 65 62 72 48 73 C48 64 56 54 83 41 L50 22 L15 43 L15 23 L50 2 Z"
+        fill={color}
+      />
+      {/* Bottom Swoosh / Lower Hexagon */}
+      <path
+        d="M50 110 L3 83 L3 59 C22 47 38 40 52 39 C52 48 44 58 17 71 L50 90 L85 69 L85 89 L50 110 Z"
+        fill={color}
+      />
+    </svg>
   );
 }
 
-function SectionEyebrow({ children }) {
-  return <div className="eyebrow"><span className="eyebrow-dot" />{children}</div>;
-}
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeFilter, setActiveFilter] = useState("All");
-  const [form, setForm] = useState({ name: "", email: "", service: "AI solutions", message: "" });
-  const [notice, setNotice] = useState("");
-  const filters = ["All", "AI", "Automation"];
-
-  const visibleProjects = projects.filter((p) => activeFilter === "All" || p.category === activeFilter);
-
-  function handleSubmit(e) {
-    e.preventDefault();
-    const subject = encodeURIComponent(`Project enquiry from ${form.name}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nInterested in: ${form.service}\n\nProject details:\n${form.message}`
-    );
-    setNotice("Your email app should open with your enquiry ready. If it doesn't, email details can be copied from the form.");
-    window.location.href = `mailto:?subject=${subject}&body=${body}`;
-  }
-
-  function update(field, value) {
-    setForm((current) => ({ ...current, [field]: value }));
-  }
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <main>
-      <div className="announcement"><span className="announcement-pulse" /> Independent thinking. Intelligent building. <span className="announcement-divider">/</span> <a href="#contact">Let's create what’s next <ArrowUpRight size={13}/></a></div>
-      <header className="site-header">
-        <a className="brand" href="#home" aria-label="Zevix Labs home" onClick={closeMenu}>
-          <BrandMark />
-          <span>ZEVIX<span className="brand-light">LABS</span><small>INTELLIGENCE IN MOTION</small></span>
-        </a>
-        <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
-          <a href="#services" onClick={closeMenu}>What we do</a>
-          <a href="#work" onClick={closeMenu}>Selected work</a>
-          <a href="#approach" onClick={closeMenu}>Our approach</a>
-          <a href="#about" onClick={closeMenu}>About</a>
-          <a className="mobile-contact" href="#contact" onClick={closeMenu}>Start a project <ArrowUpRight size={15}/></a>
-        </nav>
-        <a className="header-cta" href="#contact">Let’s talk <ArrowUpRight size={15}/></a>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"}>{menuOpen ? <X/> : <Menu/>}</button>
-      </header>
-
+    <main className="website">
+      {/* HERO / NAVIGATION */}
       <section className="hero" id="home">
-        <div className="hero-grid" />
+        <header className="navbar">
+          <a href="#home" className="logo">
+            <span className="logo-icon">
+            <ZevixIcon size={38} />
+            </span>
+            <span>
+              Zevix Labs
+            </span>
+          </a>
+
+          <button
+            className="mobile-menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation"
+          >
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+
+          <nav className={menuOpen ? "nav-links nav-open" : "nav-links"}>
+            <a href="#home" onClick={closeMenu}>Home</a>
+            <a href="#services" onClick={closeMenu}>Services</a>
+            <a href="#about" onClick={closeMenu}>About us</a>
+            <a href="#contact" onClick={closeMenu}>Contact</a>
+          </nav>
+
+          <a className="nav-order" href="#contact">
+            Let's talk <ArrowUpRight size={14} />
+          </a>
+        </header>
+
         <div className="hero-content">
-          <SectionEyebrow>THE NEXT IS BUILT, NOT WAITED FOR</SectionEyebrow>
-          <h1>Make room<br/>for <span className="serif-accent">what’s next.</span></h1>
-          <p className="hero-copy">We bring intelligent technology and digital commerce together to help ambitious businesses move forward.</p>
-          <div className="hero-actions">
-            <a className="button button-dark" href="#services">Explore our capabilities <ArrowUpRight size={17}/></a>
-            <a className="text-link" href="#work">See what we’re building <ArrowDownRight size={17}/></a>
-          </div>
-          <div className="hero-meta"><span><i/> AI, commerce & digital solutions</span><span>Built around your next move.</span></div>
-        </div>
-        <div className="hero-art" aria-label="Abstract Zevix Labs brand artwork">
-          <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-orbit orbit-three"/>
-          <div className="art-core"><div className="core-symbol"><BrandMark/></div><span>THINK</span><span>BEYOND</span></div>
-          <div className="art-label label-top"><span className="tiny-square"/> SYSTEMS THAT THINK</div>
-          <div className="art-label label-bottom">01 / 02 <span>INTELLIGENCE × COMMERCE</span></div>
-          <div className="art-cross cross-a">+</div><div className="art-cross cross-b">+</div>
-        </div>
-        <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line"/></div>
-      </section>
-
-      <section className="intro-band">
-        <div className="intro-label">A DIFFERENT KIND<br/>OF TECHNOLOGY PARTNER</div>
-        <p>Good technology should do more than look impressive. <em>It should solve something real.</em> That’s where we start.</p>
-        <div className="intro-index">ZL — 001</div>
-      </section>
-
-      <section className="section services-section" id="services">
-        <div className="section-heading">
-          <div><SectionEyebrow>WHAT WE DO</SectionEyebrow><h2>Two worlds.<br/><span className="serif-accent">One forward motion.</span></h2></div>
-          <p>From intelligent systems to digital storefronts, we create connected solutions for the way business works now — and where it’s going.</p>
-        </div>
-        <div className="service-grid">
-          {services.map((service) => {
-            const Icon = service.icon;
-            return <article className={`service-card ${service.tone}`} key={service.number}>
-              <div className="service-top"><span>{service.number} / CAPABILITY</span><Icon size={23} strokeWidth={1.5}/></div>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-              <div className="tag-list">{service.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-              <a href="#contact" className="card-arrow" aria-label={`Enquire about ${service.title}`}><ArrowUpRight size={19}/></a>
-            </article>;
-          })}
-        </div>
-        <div className="service-note"><Sparkles size={17}/><span>Where AI meets commerce: smarter support, personalized experiences, and operations that work harder behind the scenes.</span><a href="#contact">Explore a combined solution <ArrowUpRight size={14}/></a></div>
-      </section>
-
-      <section className="marquee" aria-label="Zevix Labs capabilities"><div className="marquee-track">
-        {Array.from({length:2}).map((_,i)=><div className="marquee-group" key={i}><span>THINK INTELLIGENTLY</span><i>✳</i><span>BUILD THOUGHTFULLY</span><i>✳</i><span>MOVE FORWARD</span><i>✳</i></div>)}
-      </div></section>
-
-      <section className="section work-section" id="work">
-        <div className="section-heading work-heading">
-          <div><SectionEyebrow>SELECTED WORK</SectionEyebrow><h2>Ideas, made <span className="serif-accent">real.</span></h2></div>
-          <div className="work-intro"><p>A look at experiments and solutions from our growing ecosystem.</p><div className="filter-row">{filters.map(filter=><button key={filter} className={activeFilter===filter?"filter active":"filter"} onClick={()=>setActiveFilter(filter)}>{filter}</button>)}</div></div>
-        </div>
-        <div className="project-grid">
-          {visibleProjects.map((project,index)=><article className={`project-card project-${project.visual}`} key={project.title}>
-            <div className="project-visual">
-              <div className="visual-top"><span>CASE STUDY / 0{index+1}</span><span>ZEViX LABS</span></div>
-              <div className="visual-center">
-                <div className="visual-orbit"/><div className="visual-mark">{project.mark}</div>
-                <div className="visual-caption">{project.label.toUpperCase()}</div>
-              </div>
-              <div className="visual-bottom"><span>CONCEPT / DEVELOPMENT</span><ArrowUpRight size={17}/></div>
+          <div className="hero-text">
+            <div className="hero-kicker">
+              <span className="kicker-dot" />
+              BUILDING WHAT COMES NEXT
             </div>
-            <div className="project-info"><div><span className="project-category">{project.category} / {project.label}</span><h3>{project.title}</h3></div><p>{project.description}</p></div>
-            <div className="project-stack">{project.stack.map(s=><span key={s}>{s}</span>)}</div>
-          </article>)}
+
+            <div className="headline-wrap">
+              <h1>
+                Thinking About Your First <span className="million">Million? </span>
+                <br />
+                <span className="coffee-word">Think Zevix.</span>
+                <br />
+              </h1>
+            </div>
+
+            <p className="hero-description">
+              We work at the intersection of digital commerce and technology, 
+              helping brands capture opportunities, scale operations, and build what's next.
+            </p>
+
+            <a className="order-button" href="#services">
+              Explore what we do <ArrowUpRight size={15} />
+            </a>
+
+            <div className="hero-note">
+              <span></span> {/* <--------------------------------------- HERE */}
+              THINK DIFFERENTLY. BUILD INTELLIGENTLY.
+            </div>
+          </div>
+
+          {/* ANIMATED THREE-COLUMN SHOWCASE */}
+          <div className="hero-image-wrap hero-showcase">
+            {heroShowcaseColumns.map((column, columnIndex) => (
+              <div
+                className={`showcase-column ${
+                  columnIndex === 1 ? "showcase-down" : "showcase-up"
+                }`}
+                key={columnIndex}
+              >
+                <div className="showcase-track">
+                  {[...column, ...column].map((item, index) => (
+                    <div className="showcase-card" key={`${columnIndex}-${index}`}>
+                      <img src={item.image} alt={item.title} />
+                      <div className="showcase-overlay">
+                        <span>{item.title}</span>
+                        <p>{item.subtitle}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <div className="image-dots" aria-hidden="true" />
+          </div>
         </div>
-        <p className="portfolio-note">Selected internal projects and explorations. Project descriptions are illustrative; ask us for a walkthrough or live demonstration.</p>
       </section>
 
-      <section className="bridge-section">
-        <div className="bridge-graphic"><div className="bridge-ring ring-a"/><div className="bridge-ring ring-b"/><div className="bridge-center"><BrainCircuit/><span>×</span><ShoppingBag/></div><div className="bridge-orbit-label">INTELLIGENCE / COMMERCE / POSSIBILITY</div></div>
-        <div className="bridge-copy"><SectionEyebrow>THE SPACE BETWEEN</SectionEyebrow><h2>Commerce gets smarter.<br/><span className="serif-accent">Business gets further.</span></h2><p>Imagine an online store that understands its customers, support that responds around the clock, and operations that connect without friction. We explore the intersection of AI and commerce to make those experiences possible.</p><a href="#contact" className="button button-light">Let’s explore the possibilities <ArrowUpRight size={17}/></a></div>
+      {/* FEATURE STRIP */}
+      <section className="features-section">
+        <div className="features-grid">
+          {features.map(({ icon: Icon, title, description }, index) => (
+            <article className="feature" key={title}>
+              <div className="feature-icon">
+                <Icon size={25} strokeWidth={1.5} />
+              </div>
+              <span className="feature-number">0{index + 1}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="coffee-sketch" aria-hidden="true">
+          <Coffee size={115} strokeWidth={0.5} />
+        </div>
       </section>
 
-      <section className="section approach-section" id="approach">
-        <div className="section-heading"><div><SectionEyebrow>HOW WE WORK</SectionEyebrow><h2>Clear thinking.<br/><span className="serif-accent">Careful making.</span></h2></div><p>Great outcomes come from a good process. We keep collaboration open, decisions clear, and the work focused on what matters.</p></div>
-        <div className="steps-grid">{steps.map(([number,title,description])=><article className="step" key={number}><span className="step-number">{number}</span><div className="step-line"/><h3>{title}</h3><p>{description}</p></article>)}</div>
+      {/* SERVICES */}
+      <section className="menu-section" id="services">
+        <div className="section-heading">
+          <div>
+            <span className="section-eyebrow">WHAT WE BRING TO THE TABLE</span>
+            <h2>Our Expertise</h2>
+          </div>
+
+          <a href="#contact" className="text-link">
+            Have an idea? Let's build it.
+            <ArrowUpRight size={14} />
+          </a>
+        </div>
+
+        <div className="menu-grid">
+          {services.map((item) => (
+            <a href="#contact" className="menu-card" key={item.number}>
+              <img src={item.image} alt={item.title} />
+
+              <div className="menu-card-overlay" />
+
+              <span className="menu-card-number">{item.number}</span>
+
+              <div className="menu-card-content">
+                <span>{item.category}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <div className="menu-card-arrow">
+                  <ArrowUpRight size={19} />
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
       </section>
 
+      {/* ABOUT */}
       <section className="about-section" id="about">
-        <div className="about-left"><SectionEyebrow>THE ZEViX POINT OF VIEW</SectionEyebrow><h2>Curiosity is our<br/><span className="serif-accent">starting point.</span></h2></div>
-        <div className="about-right"><p className="about-lead">Zevix Labs is an emerging technology and digital solutions company built around a simple belief: the best work happens when thoughtful people use technology with purpose.</p><p>We bring together AI, automation, software, and e-commerce thinking to help businesses turn possibilities into practical progress. We stay curious, build with intention, and believe the details matter.</p><div className="about-values"><span><Zap size={16}/> Stay curious</span><span><Layers3 size={16}/> Build with purpose</span><span><Globe2 size={16}/> Think globally</span></div></div>
+        <div className="about-image-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1100&q=90"
+            alt="Modern creative workspace"
+            className="about-image"
+          />
+          <div className="about-image-tag">
+            <span>IDEAS</span>
+            <strong>∞</strong>
+          </div>
+        </div>
+
+        <div className="about-content">
+          <span className="section-eyebrow light-eyebrow">
+            A LITTLE ABOUT ZEVIX
+          </span>
+
+          <h2>
+            Beyond
+            <br />
+            the Ordinary.
+          </h2>
+
+          <p>
+            Zevix Labs is a digital solutions agency focused on
+            building intelligent systems and meaningful e-commerce
+            experiences. We combine creativity, technology and
+            practical thinking to turn complex challenges into
+            purposeful solutions.
+          </p>
+
+          <ul className="about-list">
+            <li>AI-powered applications and intelligent systems</li>
+            <li>Agentic AI and workflow automation</li>
+            <li>E-commerce and digital business solutions</li>
+          </ul>
+
+          <a href="#contact" className="order-button">
+            Get to know us <ArrowUpRight size={15} />
+          </a>
+        </div>
       </section>
 
+      {/* CONTACT */}
       <section className="contact-section" id="contact">
-        <div className="contact-top"><SectionEyebrow>HAVE SOMETHING IN MIND?</SectionEyebrow><h2>Let’s make<br/><span className="serif-accent">it matter.</span></h2><p>Tell us what you’re working on. A big ambition, a tricky problem, or just the beginning of an idea — we’d love to hear about it.</p></div>
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <div className="form-heading"><span>START A CONVERSATION</span><span>WE’LL TAKE IT FROM HERE ↗</span></div>
-          <label>Your name<input required value={form.name} onChange={e=>update("name",e.target.value)} placeholder="How should we address you?"/></label>
-          <label>Email address<input required type="email" value={form.email} onChange={e=>update("email",e.target.value)} placeholder="you@company.com"/></label>
-          <label>What are you interested in?<span className="select-wrap"><select value={form.service} onChange={e=>update("service",e.target.value)}><option>AI solutions</option><option>E-commerce solutions</option><option>Automation & integrations</option><option>Custom digital products</option><option>Something else</option></select><ChevronDown size={16}/></span></label>
-          <label>Tell us a little about your project<textarea required rows="3" value={form.message} onChange={e=>update("message",e.target.value)} placeholder="A few details about the challenge, idea, or goal..."/></label>
-          <button className="button button-dark submit-button" type="submit">Send project enquiry <Send size={16}/></button>
-          {notice && <p className="form-notice" role="status">{notice}</p>}
-          <p className="form-footnote">Submitting opens your device’s email app with your message prepared. No information is stored by this demo form.</p>
+        <div className="contact-inner">
+          <div>
+            <span className="section-eyebrow">LET'S CREATE SOMETHING</span>
+            <h2>
+              Have an idea?
+              <br />
+              <em>Let's make it real.</em>
+            </h2>
+            <p>
+              Have a project in mind or looking for a smarter way
+              to work? We'd love to hear what you're building.
+            </p>
+          </div>
+
+          <div className="contact-details">
+            <div>
+              <Clock size={19} />
+              <span>
+                <strong>Let's collaborate</strong>
+                <small>Tell us about your next big idea.</small>
+              </span>
+            </div>
+
+            <div>
+              <MapPin size={19} />
+              <span>
+                <strong>Working worldwide</strong>
+                <small>Digital solutions without borders.</small>
+              </span>
+            </div>
+
+            <div>
+              <Phone size={19} />
+              <span>
+                <strong>Get in touch</strong>
+                <small>Reach us through our contact channels.</small>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NEWSLETTER */}
+      <section className="newsletter">
+        <div>
+          <span className="section-eyebrow">STAY IN THE LOOP</span>
+          <h2>
+            Ideas worth <em>exploring.</em>
+          </h2>
+        </div>
+
+        <form
+          className="newsletter-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setSubscribed(true);
+          }}
+        >
+          <input
+            type="email"
+            required
+            placeholder="Your email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+
+          <button type="submit" aria-label="Subscribe">
+            <ArrowUpRight size={19} />
+          </button>
+
+          {subscribed && (
+            <span className="subscribe-message">
+              Thanks for subscribing!
+            </span>
+          )}
         </form>
       </section>
 
+      {/* FOOTER */}
       <footer className="footer">
-        <div className="footer-main"><a className="brand footer-brand" href="#home"><BrandMark/><span>ZEVIX<span className="brand-light">LABS</span><small>INTELLIGENCE IN MOTION</small></span></a><p>Intelligent technology.<br/>Real-world impact.</p><a href="#home" className="back-top">BACK TO TOP <ArrowUpRight size={15}/></a></div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} Zevix Labs. All rights reserved.</span><span>Built for what’s next.</span><a href="mailto:">Get in touch <ArrowUpRight size={13}/></a></div>
+        <a href="#home" className="logo footer-logo">
+          <span className="logo-icon">
+          <ZevixIcon size={38} />
+          </span>
+          <span>
+            Zevix Labs
+          </span>
+        </a>
+
+        <p>THINK DIFFERENTLY. BUILD INTELLIGENTLY.</p>
+
+        <div className="footer-socials">
+          <a href="#contact" aria-label="Instagram">
+            <Instagram size={17} />
+          </a>
+          <a href="#home" aria-label="Back to top">
+            <ArrowUpRight size={17} />
+          </a>
+        </div>
       </footer>
     </main>
   );
