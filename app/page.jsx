@@ -13,6 +13,10 @@ import {
   Coffee,
   Wheat,
   Sandwich,
+  Sparkles,
+  Target,
+  Handshake,
+  TrendingUp,
 } from "lucide-react";
 
 const heroShowcaseColumns = [
@@ -157,6 +161,54 @@ export default function Home() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
+
+
+  const [isContactOpen, setIsContactOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [contactStatus, setContactStatus] = useState("");
+  
+  const handleContactSubmit = async (event) => {
+    event.preventDefault();
+  
+    setIsSubmitting(true);
+    setContactStatus("");
+  
+    const formData = new FormData(event.currentTarget);
+  
+    const enquiry = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      service: formData.get("service"),
+      message: formData.get("message"),
+    };
+  
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(enquiry),
+      });
+  
+      const result = await response.json();
+  
+      if (!response.ok) {
+        throw new Error(result.error || "Failed to send enquiry.");
+      }
+  
+      setContactStatus("success");
+      event.currentTarget.reset();
+  
+    } catch (error) {
+      setContactStatus(
+        error.message || "Something went wrong. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+  
   const closeMenu = () => setMenuOpen(false);
 
   return (
@@ -253,27 +305,333 @@ export default function Home() {
       </section>
 
       {/* FEATURE STRIP */}
-      <section className="features-section">
-        <div className="features-grid">
-          {features.map(({ icon: Icon, title, description }, index) => (
-            <article className="feature" key={title}>
-              <div className="feature-icon">
-                <Icon size={25} strokeWidth={1.5} />
-              </div>
-              <span className="feature-number">0{index + 1}</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
+      
+{/* SERVICE SELECTION SECTION */}
+<section className="service-selection" id="services">
+  <div className="service-selection-heading">
+    <span className="section-eyebrow">WHAT ARE YOU LOOKING FOR?</span>
+    <h2>
+      Two worlds. <em>One vision.</em>
+    </h2>
+    <p>
+      Explore the solutions designed to move your business forward.
+    </p>
+  </div>
+
+  <div className="service-selection-grid">
+
+    {/* AI SERVICES CARD */}
+    <a href="/ai-services" className="service-selection-card ai-service-card">
+      <span className="service-card-number">01 / INTELLIGENCE</span>
+
+      <div className="service-card-visual ai-visual">
+        <span>AI</span>
+        <div className="ai-orbit orbit-one"></div>
+        <div className="ai-orbit orbit-two"></div>
+      </div>
+
+      <div className="service-card-content">
+        <span className="service-card-label">THINK BEYOND LIMITS</span>
+        <h3>AI Services</h3>
+        <p>
+          Intelligent systems, AI agents, automation and custom AI solutions
+          built to transform the way businesses work.
+        </p>
+
+        <div className="service-card-link">
+          Explore AI Solutions <ArrowUpRight size={19} />
+        </div>
+      </div>
+    </a>
+
+    {/* TIKTOK SHOP SERVICES CARD */}
+    <a href="/tiktok-shop-services" className="service-selection-card tiktok-service-card">
+      <span className="service-card-number">02 / DIGITAL COMMERCE</span>
+
+      <div className="service-card-visual tiktok-visual">
+        <span>SHOP</span>
+        <div className="tiktok-circle"></div>
+      </div>
+
+      <div className="service-card-content">
+        <span className="service-card-label">GROW WITHOUT LIMITS</span>
+        <h3>TikTok Shop Services</h3>
+        <p>
+          From shop management to creator collaborations, we help brands
+          build, manage and grow their TikTok Shop presence.
+        </p>
+
+        <div className="service-card-link">
+          Explore TikTok Shop <ArrowUpRight size={19} />
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+
+{/* THIRD SECTION - SELECTED WORK */}
+
+{/* THIRD SECTION - OUR PROCESS */}
+<section className="roadmap-section" id="process">
+  <div className="roadmap-container">
+
+    <div className="roadmap-heading">
+      <span className="roadmap-eyebrow">
+        THE ZEVIX APPROACH
+      </span>
+
+      <h2>
+        From Vision to <em>Reality.</em>
+      </h2>
+
+      <p>
+        Every great project starts with an idea. Here's how
+        we turn yours into something meaningful, one step
+        at a time.
+      </p>
+    </div>
+
+    <div className="roadmap">
+
+      <div className="roadmap-step">
+        <div className="roadmap-marker">
+          <span>01</span>
+        </div>
+        <div className="roadmap-content">
+          <span className="roadmap-label">THE BEGINNING</span>
+          <h3>Discovery & Understanding</h3>
+          <p>
+            First, we listen. We understand your business,
+            goals, challenges, and the vision behind your project.
+          </p>
+        </div>
+      </div>
+
+      <div className="roadmap-step">
+        <div className="roadmap-marker">
+          <span>02</span>
+        </div>
+        <div className="roadmap-content">
+          <span className="roadmap-label">THE GAME PLAN</span>
+          <h3>Strategy & Planning</h3>
+          <p>
+            We define the scope, identify the right solutions,
+            and map out a clear strategy for execution.
+          </p>
+        </div>
+      </div>
+
+      <div className="roadmap-step">
+        <div className="roadmap-marker">
+          <span>03</span>
+        </div>
+        <div className="roadmap-content">
+          <span className="roadmap-label">LAYING THE FOUNDATION</span>
+          <h3>Design & Architecture</h3>
+          <p>
+            We plan the structure, user experience, tools,
+            and technical foundation before bringing the
+            project to life.
+          </p>
+        </div>
+      </div>
+
+      <div className="roadmap-step">
+        <div className="roadmap-marker">
+          <span>04</span>
+        </div>
+        <div className="roadmap-content">
+          <span className="roadmap-label">MAKING IT HAPPEN</span>
+          <h3>Development & Implementation</h3>
+          <p>
+            This is where the real building begins.
+            Our approach depends on the service:
+          </p>
+
+          <div className="roadmap-branches">
+            <div className="roadmap-branch">
+              <span>AI & INTELLIGENT SYSTEMS</span>
+              <p>
+                Developing AI solutions, automations,
+                intelligent agents, and integrations.
+              </p>
+            </div>
+
+            <div className="roadmap-branch">
+              <span>TIKTOK SHOP & E-COMMERCE</span>
+              <p>
+                Setting up, managing, and optimizing
+                your e-commerce operations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="roadmap-step">
+        <div className="roadmap-marker">
+          <span>05</span>
+        </div>
+        <div className="roadmap-content">
+          <span className="roadmap-label">PERFECTING THE DETAILS</span>
+          <h3>Testing & Refinement</h3>
+          <p>
+            We test, review, identify improvements, and
+            refine the solution to ensure everything works
+            as intended.
+          </p>
+        </div>
+      </div>
+
+      <div className="roadmap-step">
+        <div className="roadmap-marker roadmap-marker-final">
+          <span>06</span>
+        </div>
+        <div className="roadmap-content">
+          <span className="roadmap-label">THE BIG MOMENT</span>
+          <h3>Launch & Ongoing Support</h3>
+          <p>
+            We deliver your solution, assist with the launch,
+            and stay available to support its growth.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <div className="roadmap-footer">
+      <span>ONE VISION. SIX STEPS. ENDLESS POSSIBILITIES.</span>
+      <a href="#contact">
+        Let's build something together <ArrowUpRight size={17} />
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+{/* FOURTH SECTION - WHY ZEVIX */}
+<section className="why-zevix-section" id="why-zevix">
+  <div className="why-zevix-container">
+
+    <div className="why-zevix-intro">
+      <span className="why-zevix-eyebrow">
+        THE ZEVIX DIFFERENCE
+      </span>
+
+      <h2>
+        Not just another agency.
+        <em> A better way forward.</em>
+      </h2>
+
+      <p>
+        Great work starts with understanding what matters.
+        We combine thoughtful strategy, technical expertise,
+        and collaboration to create solutions that move
+        businesses forward.
+      </p>
+
+      <a href="#contact" className="why-zevix-link">
+        GET TO KNOW US
+        <ArrowUpRight size={17} />
+      </a>
+
+      <div className="why-zevix-decoration">
+        <span>THINK</span>
+        <span>CREATE</span>
+        <span>GROW</span>
+      </div>
+    </div>
+
+    <div className="why-zevix-grid">
+
+      <div className="why-zevix-card">
+        <div className="why-zevix-card-top">
+          <div className="why-zevix-icon">
+            <Target size={23} strokeWidth={1.5} />
+          </div>
+          <span>01</span>
         </div>
 
-        <div className="coffee-sketch" aria-hidden="true">
-          <Coffee size={115} strokeWidth={0.5} />
+        <h3>Strategy Before Execution</h3>
+
+        <p>
+          We take time to understand your goals and challenges
+          before choosing the right direction. Every decision
+          begins with purpose.
+        </p>
+
+        <div className="why-zevix-card-line" />
+      </div>
+
+      <div className="why-zevix-card">
+        <div className="why-zevix-card-top">
+          <div className="why-zevix-icon">
+            <Sparkles size={23} strokeWidth={1.5} />
+          </div>
+          <span>02</span>
         </div>
-      </section>
+
+        <h3>Solutions That Fit</h3>
+
+        <p>
+          No one-size-fits-all approach. We shape our work
+          around your business, your requirements, and
+          the challenges you're trying to solve.
+        </p>
+
+        <div className="why-zevix-card-line" />
+      </div>
+
+      <div className="why-zevix-card">
+        <div className="why-zevix-card-top">
+          <div className="why-zevix-icon">
+            <Handshake size={23} strokeWidth={1.5} />
+          </div>
+          <span>03</span>
+        </div>
+
+        <h3>Collaboration First</h3>
+
+        <p>
+          We believe the best outcomes come from working
+          together. Clear communication and your involvement
+          remain part of the journey.
+        </p>
+
+        <div className="why-zevix-card-line" />
+      </div>
+
+      <div className="why-zevix-card">
+        <div className="why-zevix-card-top">
+          <div className="why-zevix-icon">
+            <TrendingUp size={23} strokeWidth={1.5} />
+          </div>
+          <span>04</span>
+        </div>
+
+        <h3>Built for Growth</h3>
+
+        <p>
+          We focus on practical, forward-thinking solutions
+          designed to support your business as it evolves
+          and takes on new opportunities.
+        </p>
+
+        <div className="why-zevix-card-line" />
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
 
       {/* SERVICES */}
-      <section className="menu-section" id="services">
+      {/* <section className="menu-section" id="services">
         <div className="section-heading">
           <div>
             <span className="section-eyebrow">WHAT WE BRING TO THE TABLE</span>
@@ -306,132 +664,377 @@ export default function Home() {
             </a>
           ))}
         </div>
-      </section>
+      </section> */}
 
       {/* ABOUT */}
-      <section className="about-section" id="about">
-        <div className="about-image-wrap">
-          <img
-            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1100&q=90"
-            alt="Modern creative workspace"
-            className="about-image"
-          />
-          <div className="about-image-tag">
-            <span>IDEAS</span>
-            <strong>∞</strong>
+      
+{/* FIFTH SECTION - MEET THE FOUNDERS */}
+<section className="founders-section" id="founders">
+  <div className="founders-container">
+
+    {/* SECTION HEADING */}
+    <div className="founders-heading">
+      <div>
+        <span className="founders-eyebrow">
+          THE PEOPLE BEHIND ZEVIX
+        </span>
+
+        <h2>
+          Two minds.
+          <em> One vision.</em>
+        </h2>
+
+        <p>
+          Behind every ambitious idea are people willing
+          to turn it into reality. Meet the founders and
+          CEOs leading Zevix Labs.
+        </p>
+      </div>
+
+      <span className="founders-heading-note">
+        CO-FOUNDERS & CEOs
+      </span>
+    </div>
+
+    {/* FOUNDERS */}
+    <div className="founders-grid">
+
+      {/* FOUNDER ONE - AI & TECHNOLOGY */}
+      <div className="founder-card">
+
+        <div className="founder-photo">
+          <div className="founder-photo-placeholder">
+            <span>01</span>
+            <p>ADD FOUNDER PHOTO</p>
           </div>
+
+          <span className="founder-photo-caption">
+            CO-FOUNDER / CEO
+          </span>
         </div>
 
-        <div className="about-content">
-          <span className="section-eyebrow light-eyebrow">
-            A LITTLE ABOUT ZEVIX
-          </span>
+        <div className="founder-info">
 
-          <h2>
-            Beyond
-            <br />
-            the Ordinary.
-          </h2>
+          <div className="founder-name-row">
+            <div>
+              <h3>Your Name</h3>
+              <span>CO-FOUNDER & CEO</span>
+            </div>
 
-          <p>
-            Zevix Labs is a digital solutions agency focused on
-            building intelligent systems and meaningful e-commerce
-            experiences. We combine creativity, technology and
-            practical thinking to turn complex challenges into
-            purposeful solutions.
+            <a
+              href="YOUR_LINKEDIN_URL"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="founder-linkedin"
+              aria-label="LinkedIn profile"
+            >
+              <ArrowUpRight size={19} />
+            </a>
+          </div>
+
+          <p className="founder-tagline">
+            Building the future through intelligent technology.
           </p>
 
-          <ul className="about-list">
-            <li>AI-powered applications and intelligent systems</li>
-            <li>Agentic AI and workflow automation</li>
-            <li>E-commerce and digital business solutions</li>
-          </ul>
+          <p className="founder-bio">
+            An AI Engineer focused on Artificial Intelligence,
+            Machine Learning, Generative AI, and Agentic AI.
+            Experienced in developing AI-powered applications,
+            intelligent agents, RAG systems, and automation
+            solutions. Also brings hands-on exposure to
+            TikTok Shop and e-commerce operations.
+          </p>
 
-          <a href="#contact" className="order-button">
-            Get to know us <ArrowUpRight size={15} />
-          </a>
+          <div className="founder-expertise">
+            <span>ARTIFICIAL INTELLIGENCE</span>
+            <span>GENERATIVE AI</span>
+            <span>AGENTIC AI</span>
+            <span>AUTOMATION</span>
+          </div>
+
         </div>
-      </section>
+      </div>
+
+      {/* FOUNDER TWO - E-COMMERCE */}
+      <div className="founder-card">
+
+        <div className="founder-photo">
+          <div className="founder-photo-placeholder">
+            <span>02</span>
+            <p>ADD FOUNDER PHOTO</p>
+          </div>
+
+          <span className="founder-photo-caption">
+            CO-FOUNDER / CEO
+          </span>
+        </div>
+
+        <div className="founder-info">
+
+          <div className="founder-name-row">
+            <div>
+              <h3>Co-Founder Name</h3>
+              <span>CO-FOUNDER & CEO</span>
+            </div>
+
+            <a
+              href="YOUR_LINKEDIN_URL"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="founder-linkedin"
+              aria-label="LinkedIn profile"
+            >
+              <ArrowUpRight size={19} />
+            </a>
+          </div>
+
+          <p className="founder-tagline">
+            Turning e-commerce opportunities into growth.
+          </p>
+
+          <p className="founder-bio">
+            An e-commerce specialist with extensive practical
+            experience in TikTok Shop operations and management.
+            Has worked with multiple brands and handled numerous
+            clients, bringing valuable industry knowledge,
+            client management experience, and a strong
+            understanding of e-commerce growth.
+          </p>
+
+          <div className="founder-expertise">
+            <span>TIKTOK SHOP</span>
+            <span>E-COMMERCE</span>
+            <span>BRAND MANAGEMENT</span>
+            <span>CLIENT RELATIONS</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    {/* SECTION FOOTER */}
+    <div className="founders-footer">
+      <span>TWO FOUNDERS. ONE SHARED AMBITION.</span>
+
+      <a href="#contact">
+        Let's build something together
+        <ArrowUpRight size={17} />
+      </a>
+    </div>
+
+  </div>
+</section>
+
 
       {/* CONTACT */}
-      <section className="contact-section" id="contact">
-        <div className="contact-inner">
-          <div>
-            <span className="section-eyebrow">LET'S CREATE SOMETHING</span>
-            <h2>
-              Have an idea?
-              <br />
-              <em>Let's make it real.</em>
-            </h2>
-            <p>
-              Have a project in mind or looking for a smarter way
-              to work? We'd love to hear what you're building.
-            </p>
-          </div>
+      
+{/* FINAL CTA SECTION */}
 
-          <div className="contact-details">
-            <div>
-              <Clock size={19} />
-              <span>
-                <strong>Let's collaborate</strong>
-                <small>Tell us about your next big idea.</small>
-              </span>
-            </div>
+{/* FINAL CTA SECTION */}
+<section className="final-cta-section" id="get-in-touch">
+  <div className="final-cta-container">
 
-            <div>
-              <MapPin size={19} />
-              <span>
-                <strong>Working worldwide</strong>
-                <small>Digital solutions without borders.</small>
-              </span>
-            </div>
+    <span className="final-cta-eyebrow">
+      HAVE SOMETHING IN MIND?
+    </span>
 
-            <div>
-              <Phone size={19} />
-              <span>
-                <strong>Get in touch</strong>
-                <small>Reach us through our contact channels.</small>
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+    <h2>
+      Have an idea?
+      <br />
+      <em>Let's make it happen.</em>
+    </h2>
 
-      {/* NEWSLETTER */}
-      <section className="newsletter">
-        <div>
-          <span className="section-eyebrow">STAY IN THE LOOP</span>
-          <h2>
-            Ideas worth <em>exploring.</em>
-          </h2>
-        </div>
+    <p className="final-cta-description">
+      Whether you're looking to build something intelligent,
+      grow your e-commerce business, or explore a new opportunity,
+      we're ready to hear about it.
+    </p>
+
+    <div className="final-cta-actions">
+      <button
+        type="button"
+        className="final-cta-button"
+        onClick={() => setIsContactOpen(true)}
+      >
+        Let's Talk
+        <ArrowUpRight size={19} />
+      </button>
+
+      <span className="final-cta-note">
+        GOOD THINGS START WITH A CONVERSATION.
+      </span>
+    </div>
+
+    <div className="final-cta-bottom">
+      <span>AI & INTELLIGENT SYSTEMS</span>
+      <span className="final-cta-star">✳</span>
+      <span>TIKTOK SHOP & E-COMMERCE</span>
+    </div>
+
+    <div className="final-cta-decoration">
+      ✳
+    </div>
+
+  </div>
+
+  {/* CONTACT FORM POPUP */}
+  {isContactOpen && (
+    <div
+      className="contact-modal-overlay"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          setIsContactOpen(false);
+        }
+      }}
+    >
+      <div
+        className="contact-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-modal-title"
+      >
+
+        <button
+          type="button"
+          className="contact-modal-close"
+          onClick={() => setIsContactOpen(false)}
+          aria-label="Close contact form"
+        >
+          <X size={21} />
+        </button>
+
+        <span className="contact-modal-eyebrow">
+          LET'S WORK TOGETHER
+        </span>
+
+        <h2 id="contact-modal-title">
+          Tell us about
+          <br />
+          <em>your idea.</em>
+        </h2>
+
+        <p className="contact-modal-description">
+          Share a few details about your project.
+          We'll be happy to hear from you.
+        </p>
 
         <form
-          className="newsletter-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setSubscribed(true);
-          }}
+          className="contact-form"
+          onSubmit={handleContactSubmit}
         >
-          <input
-            type="email"
-            required
-            placeholder="Your email address"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
 
-          <button type="submit" aria-label="Subscribe">
-            <ArrowUpRight size={19} />
+          <div className="contact-form-row">
+
+            <div className="contact-form-field">
+              <label htmlFor="contact-name">Your Name</label>
+              <input
+                id="contact-name"
+                type="text"
+                name="name"
+                placeholder="Enter your name"
+                required
+              />
+            </div>
+
+            <div className="contact-form-field">
+              <label htmlFor="contact-email">Email Address</label>
+              <input
+                id="contact-email"
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+          </div>
+
+          <div className="contact-form-field">
+            <label htmlFor="contact-service">
+              What are you interested in?
+            </label>
+
+            <select
+              id="contact-service"
+              name="service"
+              defaultValue=""
+              required
+            >
+              <option value="" disabled>
+                Select a service
+              </option>
+              <option value="AI & Intelligent Systems">
+                AI & Intelligent Systems
+              </option>
+              <option value="TikTok Shop & E-commerce">
+                TikTok Shop & E-commerce
+              </option>
+              <option value="Other / Collaboration">
+                Other / Collaboration
+              </option>
+            </select>
+          </div>
+
+          <div className="contact-form-field">
+            <label htmlFor="contact-message">
+              Tell us about your project
+            </label>
+
+            <textarea
+              id="contact-message"
+              name="message"
+              placeholder="What are you looking to build or achieve?"
+              rows={4}
+              required
+            />
+          </div>
+
+          {/* <button
+            type="submit"
+            className="contact-submit-button"
+          >
+            Send Your Enquiry
+            <ArrowUpRight size={18} />
           </button>
 
-          {subscribed && (
-            <span className="subscribe-message">
-              Thanks for subscribing!
-            </span>
-          )}
+          <p className="contact-form-footer">
+            Your email application will open with your enquiry
+            addressed to zevixlabs@gmail.com.
+          </p> */}
+
+
+<button
+  type="submit"
+  className="contact-submit-button"
+  disabled={isSubmitting}
+>
+  {isSubmitting ? "Sending..." : "Send Your Enquiry"}
+  {!isSubmitting && <ArrowUpRight size={18} />}
+</button>
+
+{contactStatus === "success" && (
+  <p className="contact-success">
+    Thank you! Your enquiry has been sent successfully.
+    We'll be in touch soon.
+  </p>
+)}
+
+{contactStatus && contactStatus !== "success" && (
+  <p className="contact-error">
+    {contactStatus}
+  </p>
+)}
+
+
         </form>
-      </section>
+      </div>
+    </div>
+  )}
+
+</section>
+
+
 
       {/* FOOTER */}
       <footer className="footer">
